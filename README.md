@@ -18,8 +18,8 @@ experiment for each. Written in my own words, mainly for interview prep.
 | 9 | Capstone: a deployed app, plus a mini transformer | Proof for my resume and interviews |
 
 ## Progress
-- [ ] 01 Big picture
-- [ ] 02 ML basics
+- [x] 01 AI foundations
+- [x] 02 Machine learning fundamentals
 - [ ] 03 Neural networks
 - [ ] 04 Tokens and embeddings
 - [ ] 05 Attention and the transformer
