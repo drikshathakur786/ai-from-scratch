@@ -1,11 +1,10 @@
-
 # Step 2: Machine Learning Fundamentals
 
 Machine Learning (ML) is a branch of Artificial Intelligence in which computers learn patterns from data and use those patterns to make predictions or decisions.
 
-In this chapter, we will understand what a machine learning model is, how it learns, how we measure its performance, and why a model can perform well during training but poorly on new data.
+In this chapter, we will understand how machine learning models learn, how their performance is evaluated, and how they perform on new, unseen data.
 
-The goal is to understand the concepts behind machine learning rather than just memorise definitions.
+The goal is to understand the concepts rather than just memorise definitions.
 
 ---
 
@@ -15,11 +14,7 @@ The goal is to understand the concepts behind machine learning rather than just 
 
 A machine learning model is a mathematical function that learns patterns from data and uses those patterns to produce predictions.
 
-Think of a model as a system that receives some input and produces an output.
-
-For example, imagine building a model that predicts the price of a house.
-
-The model receives information such as:
+For example, a house-price prediction model can use:
 - Size of the house
 - Number of bedrooms
 - Location
@@ -27,26 +22,20 @@ The model receives information such as:
 
 It uses these inputs to estimate the house price.
 
-### A simple mathematical example
-
-Suppose we want to predict a house's price using only its size.
-
-We can represent the relationship using:
+A simple mathematical representation is:
 
 `price = w × size + b`
 
 Where:
 
 - `size` is the input.
-- `w` is the weight, which controls how strongly size affects the price.
-- `b` is the bias, which shifts the prediction up or down.
-- `price` is the model's predicted output.
+- `w` is the weight, which determines how strongly size affects the prediction.
+- `b` is the bias, which shifts the prediction.
+- `price` is the predicted output.
 
-The values of `w` and `b` are called **parameters**.
+The values of `w` and `b` are called **parameters**. A model learns these values during training.
 
-At the beginning, the model may not know the correct values of these parameters. During training, it learns values that help it make better predictions.
-
-Real-world models can have thousands, millions, or even billions of parameters. The equation above is just a simple example to understand the idea.
+Real-world models can contain millions or even billions of parameters.
 
 ---
 
@@ -54,15 +43,15 @@ Real-world models can have thousands, millions, or even billions of parameters. 
 
 ⭐ **Very important interview topic**
 
-A model learns by looking at examples, making predictions, measuring its mistakes, and adjusting its parameters to reduce those mistakes.
+A model learns by making predictions, measuring its mistakes and adjusting its parameters to improve future predictions.
 
 This process is called **training**.
 
-Let's understand it step by step.
+### The training process
 
-### Step 1: Give the model training data
+**Step 1: Training data**
 
-Suppose we have a dataset containing house sizes and their actual prices.
+The model receives examples containing inputs and their correct outputs.
 
 | House size | Actual price |
 |---|---:|
@@ -70,52 +59,39 @@ Suppose we have a dataset containing house sizes and their actual prices.
 | 1,500 sq. ft. | ₹60 lakh |
 | 2,000 sq. ft. | ₹80 lakh |
 
-The model receives the input features and learns from the examples.
-
-### Step 2: Make a prediction
+**Step 2: Prediction**
 
 The model uses its current parameters to predict an output.
 
-For example, it may predict ₹50 lakh for a house whose actual price is ₹60 lakh.
+For example, it predicts ₹50 lakh for a house whose actual price is ₹60 lakh.
 
-### Step 3: Calculate the error
+**Step 3: Calculate loss**
 
-The model's prediction is compared with the actual answer.
+The difference between the predicted and actual values represents prediction error.
 
-The difference between what the model predicts and the correct answer is called the **prediction error**.
+A **loss function** measures how wrong the model's predictions are. A lower loss generally means better predictions.
 
-A mathematical function called a **loss function** measures how wrong the model's predictions are.
-
-A smaller loss generally means the predictions are closer to the correct answers.
-
-### Step 4: Update the parameters
+**Step 4: Update parameters**
 
 The model adjusts its parameters to reduce the loss.
 
-One commonly used optimisation method is **gradient descent**.
+One commonly used optimisation algorithm is **Gradient Descent**.
 
-Gradient descent calculates how changing the parameters affects the loss and moves them in a direction that reduces it.
+Gradient descent calculates how changing parameters affects the loss and updates them in a direction that reduces it.
 
-Imagine standing on a hill and trying to reach the lowest point. You take small steps downhill. Gradient descent follows a similar idea, but instead of moving physically, it updates mathematical parameters.
+Think of standing on a hill and taking steps downhill to reach the lowest point.
 
-### Step 5: Repeat the process
+**Step 5: Repeat**
 
-The model repeats these steps many times:
+The model repeats prediction, loss calculation and parameter updates until it learns useful patterns.
 
-1. Make predictions.
-2. Calculate the loss.
-3. Update parameters.
-4. Make better predictions.
+### Important terminology
 
-Over time, the model can learn patterns that help it predict outputs more accurately.
-
-### Important terms
-
-- **Training:** The process through which a model learns patterns from data.
-- **Loss function:** A mathematical function that measures prediction errors.
-- **Optimisation:** The process of adjusting model parameters to reduce loss.
-- **Gradient descent:** An optimisation algorithm that updates parameters in a direction that reduces loss.
-- **Parameters:** Values learned by the model during training.
+- **Training:** Process of teaching a model using data.
+- **Loss function:** Measures how wrong the predictions are.
+- **Optimisation:** Adjusting parameters to reduce loss.
+- **Gradient Descent:** An optimisation algorithm used to reduce loss.
+- **Parameters:** Values learned by a model during training.
 
 ---
 
@@ -123,35 +99,20 @@ Over time, the model can learn patterns that help it predict outputs more accura
 
 ⭐ **Important interview topic**
 
-Machine learning models learn from data. Two important parts of a supervised learning dataset are features and labels.
+In supervised machine learning, data generally contains two important components:
 
-### Features
+**Features:** Input variables used by the model to make predictions.
 
-Features are the input variables that a model uses to make a prediction.
+**Labels:** Correct outputs the model is expected to predict.
 
-For a house-price prediction model, features could include:
+Example: Email spam detection
 
-- House size
-- Number of bedrooms
-- Number of bathrooms
-- Location
-
-### Labels
-
-A label is the correct output that the model is expected to predict.
-
-For a house-price prediction model, the label is the actual house price.
-
-Another example is email spam detection:
-
-- Features: Words in the email, sender information, and other email characteristics.
+- Features: Words in the email, sender information and other email characteristics.
 - Label: Spam or Not Spam.
 
-The model learns relationships between the features and their corresponding labels.
+The model learns relationships between features and their corresponding labels.
 
-In many real-world datasets, the data must first be converted into numerical representations because machine learning algorithms generally work with numbers.
-
-For example, text may be converted into numerical vectors, and categories may be encoded into numerical values.
+Machine learning algorithms generally work with numerical data, so text and categories often need to be converted into numerical representations.
 
 ---
 
@@ -159,57 +120,65 @@ For example, text may be converted into numerical vectors, and categories may be
 
 ⭐ **Very important interview topic**
 
-A dataset is commonly divided into three parts: training data, validation data, and test data.
-
-We do this to understand whether a model has actually learned useful patterns or has simply memorised the training examples.
+A dataset is commonly divided into three parts to understand how well a model learns and whether it can perform on unseen data.
 
 ### 1. Training set
 
-The training set is used to teach the model.
-
-The model learns patterns and adjusts its parameters using this data.
+Used to teach the model. The model learns patterns and updates its parameters using this data.
 
 ### 2. Validation set
 
-The validation set is used during model development to evaluate performance and make decisions.
-
-For example, we can use it to:
+Used during model development to:
 - Compare different models.
-- Choose model settings.
-- Decide how complex a model should be.
+- Tune hyperparameters.
 - Detect overfitting.
-
-The validation set helps us make development decisions without using the final test set.
+- Select the best model settings.
 
 ### 3. Test set
 
-The test set is used for the final evaluation of the model.
+Used for the final evaluation of the selected model.
 
-It contains examples the model has not used for training or model selection.
+It contains data that was not used for training or model selection and helps estimate performance on unseen examples.
 
-It gives us an estimate of how well the model may perform on new, unseen data.
-
-### Example split
+### Example data split
 
 A common split is:
 
-- 70% training data
-- 15% validation data
-- 15% test data
+- 70% Training
+- 15% Validation
+- 15% Testing
 
-These percentages are examples, not fixed rules. The correct split depends on the dataset and problem.
+These percentages are not fixed rules. The split depends on the dataset and problem.
 
-### Why is this separation important?
+### Data Leakage
 
-Imagine studying for an exam using practice questions and then testing yourself using completely new questions.
+⭐ **Important interview topic**
 
-If you only perform well on questions you have memorised, it does not necessarily mean you understand the subject.
+Data leakage happens when information that should not be available during training is accidentally used by the model.
 
-Similarly, a model should perform well on unseen data, not just on its training examples.
+It can make a model appear more accurate than it actually is.
 
-**Data leakage:** Data leakage happens when information that would not legitimately be available during training is used to train or evaluate a model. It can make performance appear better than it really is.
+Example: Using test-set information while selecting model settings. This makes the final test result unreliable.
 
-For example, using test-set information while selecting model settings makes the final test result unreliable.
+**Remember:** The test set should be kept separate until final evaluation.
+
+### Cross-Validation
+
+⭐ **Important interview topic**
+
+Cross-validation is a technique used to evaluate a model more reliably by splitting the training data into multiple parts.
+
+In **K-Fold Cross-Validation**:
+
+1. Data is divided into K equal-sized folds.
+2. The model trains on K-1 folds.
+3. The remaining fold is used for validation.
+4. This process repeats until every fold has been used for validation.
+5. The results are averaged.
+
+For example, in 5-fold cross-validation, the model is trained and validated five times using different data splits.
+
+It helps us understand whether model performance is consistent across different subsets of data.
 
 ---
 
@@ -217,56 +186,47 @@ For example, using test-set information while selecting model settings makes the
 
 ⭐ **Very important interview topic**
 
-Classification and regression are two common types of supervised machine learning problems.
-
-The main difference is the kind of output the model predicts.
+These are two common types of supervised machine learning problems.
 
 ### Classification
 
-Classification is used when the model predicts a category or class.
+Classification predicts a category or class.
 
 Examples:
+- Email: Spam or Not Spam.
+- Transaction: Fraudulent or Genuine.
+- Image: Cat, Dog or Bird.
 
-- Email: Spam or Not Spam
-- Transaction: Fraudulent or Genuine
-- Image: Cat, Dog or Bird
-- Customer: Will leave or Will stay
-
-The output belongs to a class or category.
-
-Classification can be:
-- **Binary classification:** Two possible classes, such as Spam and Not Spam.
-- **Multiclass classification:** More than two possible classes, such as Cat, Dog and Bird.
+Types:
+- **Binary classification:** Two possible classes.
+- **Multiclass classification:** More than two possible classes.
 
 ### Regression
 
-Regression is used when the model predicts a numerical value.
+Regression predicts a numerical value.
 
 Examples:
-
-- Predicting house prices.
-- Predicting temperature.
-- Predicting monthly sales.
-- Predicting delivery time.
-
-The output is a numerical quantity.
+- House prices.
+- Temperature.
+- Monthly sales.
+- Delivery time.
 
 ### Comparison
 
 | Classification | Regression |
 |---|---|
 | Predicts categories | Predicts numerical values |
-| Output is a class or label | Output is a continuous numerical value |
+| Output is a class or label | Output is a numerical quantity |
 | Example: Spam or Not Spam | Example: House price |
-| Common metric: Accuracy, F1 | Common metric: MAE, RMSE |
+| Metrics: Accuracy, Precision, Recall, F1 | Metrics: MAE, RMSE |
 
-### How does this relate to LLMs?
+### Connection with LLMs
 
 An LLM predicts the next token based on the tokens that came before it.
 
-It calculates probabilities for possible next tokens and selects one according to its decoding strategy.
+It calculates probabilities for possible next tokens and selects one using its decoding strategy.
 
-This can be viewed as a classification-like prediction over a vocabulary of possible tokens. However, language modelling is a specialised task and is not identical to ordinary classification.
+This is conceptually related to classification over a vocabulary, but language modelling is a specialised prediction task.
 
 ---
 
@@ -274,41 +234,29 @@ This can be viewed as a classification-like prediction over a vocabulary of poss
 
 ⭐ **Extremely important interview topic**
 
-A model should not simply memorise its training data. It should learn patterns that also work on new, unseen data.
-
-Three important concepts help us understand model performance: underfitting, overfitting and generalisation.
+A good machine learning model should learn useful patterns instead of simply memorising training examples.
 
 ### Underfitting
 
-Underfitting happens when a model is too simple to learn the important patterns in the training data.
+Underfitting happens when a model is too simple to learn important patterns in the training data.
 
-As a result, it performs poorly on both training data and unseen data.
+It performs poorly on both training and unseen data.
 
-Example:
-
-Imagine trying to predict house prices using a model that assumes every house has exactly the same price.
-
-The model is too simple to capture the relationship between house size, location and price.
+Example: A house-price model that predicts the same price for every house, regardless of its size or location.
 
 **How to reduce underfitting:**
-- Use a more suitable or powerful model.
+- Use a more suitable model.
 - Add useful features.
 - Reduce excessive regularisation.
 - Train the model appropriately.
 
 ### Overfitting
 
-Overfitting happens when a model learns the training data too closely, including noise and unimportant details.
+Overfitting happens when a model learns the training data too closely, including noise and unnecessary details.
 
-It performs very well on training data but poorly on new, unseen data.
+It performs very well on training data but poorly on unseen data.
 
-Example:
-
-Imagine a student who memorises every practice question but cannot solve a new question that tests the same concept differently.
-
-The student has memorised examples rather than learned the underlying idea.
-
-A machine learning model can behave in a similar way.
+Example: A student memorises practice questions but cannot solve new questions testing the same concepts.
 
 **How to reduce overfitting:**
 - Collect more representative training data.
@@ -316,31 +264,25 @@ A machine learning model can behave in a similar way.
 - Apply regularisation.
 - Use early stopping.
 - Use cross-validation during model selection.
-- Apply dropout in suitable neural network models.
+- Apply dropout in suitable neural networks.
 
-### Good fit
+### Good Fit
 
-A good fit means the model has learned useful patterns without being too simple or memorising the training data.
-
-It should perform well on both training data and unseen data.
+A good fit means the model learns useful patterns without being too simple or memorising the training data.
 
 ### Generalisation
 
 Generalisation is a model's ability to perform well on new data that it has not seen during training.
 
-This is one of the main goals of machine learning.
+It is one of the main goals of machine learning.
 
-A model that memorises training examples but fails on new examples has poor generalisation.
-
-### How can we identify underfitting and overfitting?
+### Comparison
 
 | Situation | Training performance | Validation performance |
 |---|---|---|
 | Underfitting | Poor | Poor |
 | Good fit | Good | Good |
 | Overfitting | Very good | Poor |
-
-The difference between training and validation performance is useful for diagnosing model behaviour.
 
 ---
 
@@ -362,19 +304,17 @@ High bias is commonly associated with underfitting.
 
 Variance describes how sensitive a model is to changes in the training data.
 
-A model with high variance may learn details specific to its training examples. Small changes in the training data can lead to significantly different models.
+A model with high variance may learn details specific to its training examples and perform poorly on new data.
 
 High variance is commonly associated with overfitting.
 
-### Bias-variance trade-off
+### Bias-Variance Trade-off
 
-The bias-variance trade-off is the balance between building a model that is flexible enough to learn useful patterns and preventing it from becoming too sensitive to the training data.
+It is the balance between building a model that is flexible enough to learn useful patterns and preventing it from becoming too sensitive to training data.
 
-- A model that is too simple may have high bias.
-- A model that is too complex may have high variance.
-- A well-chosen model aims to balance both.
-
-The goal is to achieve good performance on unseen data.
+- Too simple: High bias.
+- Too complex: High variance.
+- Good balance: Better generalisation.
 
 ---
 
@@ -382,107 +322,73 @@ The goal is to achieve good performance on unseen data.
 
 ⭐ **Very important interview topic**
 
-After training a model, we need to evaluate how well it performs.
+After training a model, we evaluate how well it performs.
 
-The evaluation method depends on the type of problem.
-
-For classification, we commonly use accuracy, precision, recall and F1-score.
-
-For regression, we commonly use metrics such as Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE).
+The evaluation metrics depend on the type of problem.
 
 ### 8.1 Accuracy
 
 Accuracy measures the percentage of predictions that are correct.
 
-Formula:
-
 `Accuracy = Correct Predictions / Total Predictions`
 
-Example:
+Example: If a model makes 100 predictions and gets 90 correct, its accuracy is 90%.
 
-Suppose a model makes 100 predictions and gets 90 correct.
+**Limitation:** Accuracy can be misleading when the dataset is imbalanced.
 
-Its accuracy is 90%.
-
-Accuracy is easy to understand, but it can be misleading when the dataset is imbalanced.
-
-For example, suppose 95 out of 100 transactions are genuine and only 5 are fraudulent.
-
-A model that predicts every transaction as genuine will have 95% accuracy, but it will fail to identify any fraud.
-
-This is why we need other evaluation metrics.
+For example, if 95 out of 100 transactions are genuine and only 5 are fraudulent, a model predicting every transaction as genuine gets 95% accuracy but fails to detect fraud.
 
 ### 8.2 Confusion Matrix
 
-A confusion matrix is a table used to understand the predictions made by a classification model.
-
-For binary classification, it contains four outcomes:
+A confusion matrix helps us understand the predictions made by a classification model.
 
 | Term | Meaning |
 |---|---|
-| True Positive (TP) | Model predicts positive, and the actual result is positive |
-| True Negative (TN) | Model predicts negative, and the actual result is negative |
-| False Positive (FP) | Model predicts positive, but the actual result is negative |
-| False Negative (FN) | Model predicts negative, but the actual result is positive |
+| True Positive (TP) | Predicted positive, actual positive |
+| True Negative (TN) | Predicted negative, actual negative |
+| False Positive (FP) | Predicted positive, actual negative |
+| False Negative (FN) | Predicted negative, actual positive |
 
-Example: In a fraud detection system:
+Example: In fraud detection:
 
-- True Positive: A fraudulent transaction is correctly identified as fraud.
-- True Negative: A genuine transaction is correctly identified as genuine.
-- False Positive: A genuine transaction is incorrectly flagged as fraud.
-- False Negative: A fraudulent transaction is incorrectly marked as genuine.
+- TP: Fraud correctly identified.
+- TN: Genuine transaction correctly identified.
+- FP: Genuine transaction incorrectly flagged as fraud.
+- FN: Fraudulent transaction incorrectly marked as genuine.
 
 ### 8.3 Precision
 
 ⭐ **Important interview topic**
 
-Precision tells us:
-
-Out of all the examples the model predicted as positive, how many were actually positive?
-
-Formula:
+Precision tells us: Out of all the examples predicted as positive, how many were actually positive?
 
 `Precision = TP / (TP + FP)`
 
-High precision means the model makes fewer false-positive predictions.
+High precision means fewer false positives.
 
-Example:
-
-In spam detection, high precision means that most emails marked as spam really are spam.
-
-Precision is especially useful when false positives are costly.
+Example: In spam detection, high precision means most emails marked as spam really are spam.
 
 ### 8.4 Recall
 
 ⭐ **Important interview topic**
 
-Recall tells us:
-
-Out of all the examples that were actually positive, how many did the model correctly identify?
-
-Formula:
+Recall tells us: Out of all the actual positive examples, how many did the model correctly identify?
 
 `Recall = TP / (TP + FN)`
 
-High recall means the model misses fewer actual positive cases.
+High recall means fewer false negatives.
 
-Example:
+Example: In fraud detection, high recall means the system identifies a large proportion of fraudulent transactions.
 
-In fraud detection, high recall means the system identifies a large proportion of fraudulent transactions.
-
-Recall is especially useful when false negatives are costly.
-
-### 8.5 F1-score
+### 8.5 F1-Score
 
 ⭐ **Important interview topic**
 
-F1-score combines precision and recall into a single metric using their harmonic mean.
-
-Formula:
+F1-score combines precision and recall using their harmonic mean.
 
 `F1 = 2 × (Precision × Recall) / (Precision + Recall)`
 
-F1-score is useful when we want to consider both false positives and false negatives, especially with imbalanced datasets.
+It is useful when we want to balance precision and recall, especially with imbalanced datasets.
 
 ### Precision vs Recall
 
@@ -492,27 +398,55 @@ F1-score is useful when we want to consider both false positives and false negat
 | Of predicted positives, how many were correct? | Of actual positives, how many were found? |
 | Useful when false alarms are costly | Useful when missing positive cases is costly |
 
-The best metric depends on the problem. Accuracy, precision, recall and F1-score should not be selected without understanding the consequences of different prediction errors.
-
 ### 8.6 Mean Absolute Error (MAE)
 
-MAE is a regression metric that measures the average absolute difference between predicted values and actual values.
-
-Formula:
+MAE is a regression metric that measures the average absolute difference between predicted and actual values.
 
 `MAE = Average of |Actual Value - Predicted Value|`
 
-Example:
-
-If a model predicts house prices, MAE tells us the average size of its prediction error in the same units as the house price.
+Example: If a model predicts house prices, MAE tells us the average size of its prediction error in the same units as the price.
 
 A lower MAE generally indicates better predictions.
 
-Unlike accuracy, MAE is used for numerical prediction problems.
+---
+
+## 9. Parameters vs Hyperparameters
+
+⭐ **Important interview topic**
+
+These two terms are often confused.
+
+### Parameters
+
+Parameters are values learned automatically by a model during training.
+
+Examples:
+- Weights.
+- Biases.
+
+### Hyperparameters
+
+Hyperparameters are settings chosen before or during model development that control how the model is trained or structured.
+
+Examples:
+- Learning rate.
+- Number of epochs.
+- Batch size.
+- Maximum depth of a decision tree.
+
+### Comparison
+
+| Parameters | Hyperparameters |
+|---|---|
+| Learned from training data | Set by the developer or selected through tuning |
+| Updated during training | Control the training process or model structure |
+| Example: Weights and biases | Example: Learning rate and tree depth |
+
+**Remember:** Parameters are learned; hyperparameters are configured.
 
 ---
 
-## 9. Training vs Inference
+## 10. Training vs Inference
 
 ⭐ **Important interview topic**
 
@@ -522,33 +456,28 @@ Training and inference are two different stages of using a machine learning mode
 
 Training is the process of teaching a model using data.
 
-During training:
 - The model receives training examples.
 - It makes predictions.
 - Its loss is calculated.
 - Its parameters are updated.
-- The process repeats to improve performance.
-
-Training can require significant computing resources, depending on the model and dataset.
 
 ### Inference
 
 Inference is the process of using an already-trained model to make predictions on new input data.
 
-During inference:
 - The trained model receives new input.
 - It uses its learned parameters.
-- It produces a prediction or output.
+- It produces an output.
 - Its parameters are generally not updated.
 
 ### Example
 
-Suppose we train a model to identify spam emails.
+For a spam detection model:
 
-- Training: The model learns from labelled examples of spam and genuine emails.
-- Inference: The trained model receives a new email and predicts whether it is spam.
+- **Training:** The model learns from labelled spam and genuine emails.
+- **Inference:** The trained model receives a new email and predicts whether it is spam.
 
-### Training vs Inference
+### Comparison
 
 | Training | Inference |
 |---|---|
@@ -561,63 +490,136 @@ When we use an existing LLM through an API, we are generally performing inferenc
 
 ---
 
-## 10. Practical Demonstration: Understanding Overfitting
+## 11. Practical Demonstration: Understanding Overfitting
 
 We will use a small Python experiment to observe how model complexity affects performance.
 
-The experiment uses a Decision Tree Classifier.
+The experiment uses a **Decision Tree Classifier**.
 
-A decision tree learns rules by splitting data into smaller groups. A shallow tree has fewer decision rules, while a very deep tree can learn highly specific patterns from the training data.
+A decision tree learns rules by splitting data into smaller groups.
 
 We will compare three decision trees:
 
-1. A shallow tree with a maximum depth of 2.
-2. A medium tree with a maximum depth of 5.
-3. An unrestricted tree with no specified maximum depth.
+1. Shallow tree with maximum depth of 2.
+2. Medium tree with maximum depth of 5.
+3. Unrestricted tree with no specified maximum depth.
 
 We will compare their training and testing accuracy.
 
 ### What should we observe?
 
 - A shallow tree may underfit because it cannot capture enough patterns.
-- A deeper tree may learn the training data more closely.
+- A deeper tree can learn more complex patterns.
 - An unrestricted tree may achieve very high training accuracy but perform worse on test data.
 
-The exact results depend on the generated dataset and the model settings.
+The exact results depend on the generated dataset and model settings.
 
 ### Files
 
-The experiment is in `overfitting_demo.py`.
+The experiment is available in `overfitting_demo.py`.
 
-To install the required libraries:
+Install the required libraries:
 
 `pip install -r requirements.txt`
 
-To run the experiment:
+Run the experiment:
 
 `python overfitting_demo.py`
 
-Read the code comments to understand how the dataset is generated, how the model is trained, and how accuracy is calculated.
+Read the code comments to understand how the dataset is generated, how the model is trained and how accuracy is calculated.
 
 ---
 
-## 11. Key Takeaways
+## 12. Interview Revision Questions
 
-- A machine learning model learns patterns from data and uses them to make predictions.
-- Parameters are learned during training.
-- A loss function measures how wrong predictions are.
-- Gradient descent is an optimisation method used to reduce loss.
-- Features are inputs; labels are the correct outputs in supervised learning.
-- Training data teaches the model, validation data supports model selection, and test data provides final evaluation.
-- Classification predicts categories, while regression predicts numerical values.
-- Underfitting means the model has not learned enough; overfitting means it has learned the training data too closely.
-- Generalisation means performing well on new, unseen data.
-- Bias and variance help explain model errors and model complexity.
-- Accuracy, precision, recall and F1-score are classification metrics.
-- MAE is a regression metric.
-- Training teaches a model; inference uses the trained model to make predictions.
+⭐ **High-priority questions**
 
-The most important goal in machine learning is not to memorise training data. It is to learn patterns that generalise to new data.
+**1. What is machine learning?**
+
+Machine learning is a branch of AI in which computers learn patterns from data to make predictions or decisions without being explicitly programmed for every situation.
+
+**2. How does a machine learning model learn?**
+
+It makes predictions, calculates loss, updates its parameters using an optimisation algorithm and repeats the process to improve predictions.
+
+**3. What is the difference between a parameter and a hyperparameter?**
+
+Parameters are learned during training, while hyperparameters are settings chosen to control the model or its training process.
+
+**4. What is the difference between training, validation and test data?**
+
+Training data teaches the model, validation data helps select model settings, and test data evaluates the final model.
+
+**5. What is overfitting?**
+
+Overfitting occurs when a model learns training data too closely and performs poorly on unseen data.
+
+**6. How can overfitting be reduced?**
+
+By using more representative data, simpler models, regularisation, early stopping and cross-validation during model selection.
+
+**7. What is the difference between classification and regression?**
+
+Classification predicts categories, while regression predicts numerical values.
+
+**8. What is the difference between precision and recall?**
+
+Precision focuses on how many predicted positives are correct. Recall focuses on how many actual positives are identified.
+
+**9. Why can accuracy be misleading?**
+
+In imbalanced datasets, a model can achieve high accuracy by predicting the majority class while failing to identify the minority class.
+
+**10. What is data leakage?**
+
+Data leakage occurs when information that should not be available during training is used, resulting in unrealistically good evaluation results.
+
+**11. What is gradient descent?**
+
+Gradient descent is an optimisation algorithm that updates model parameters in a direction that reduces the loss.
+
+**12. What is generalisation?**
+
+Generalisation is the ability of a model to perform well on new, unseen data.
+
+**13. What is cross-validation?**
+
+Cross-validation evaluates a model using multiple data splits to get a more reliable estimate of its performance.
+
+**14. What is the difference between training and inference?**
+
+Training is when a model learns patterns from data. Inference is when an already-trained model uses those patterns to generate predictions.
+
+---
+
+## 13. Quick Revision
+
+| Concept | Remember |
+|---|---|
+| Model | Learns patterns and makes predictions |
+| Parameters | Values learned during training |
+| Hyperparameters | Settings configured for the model |
+| Features | Input variables |
+| Labels | Correct outputs |
+| Loss | Measures prediction error |
+| Gradient Descent | Reduces loss by updating parameters |
+| Training Set | Used to teach the model |
+| Validation Set | Used for model selection and tuning |
+| Test Set | Used for final evaluation |
+| Data Leakage | Unwanted information enters training or evaluation |
+| Classification | Predicts categories |
+| Regression | Predicts numerical values |
+| Underfitting | Model is too simple |
+| Overfitting | Model memorises training data too closely |
+| Generalisation | Performs well on unseen data |
+| Precision | Focuses on false positives |
+| Recall | Focuses on false negatives |
+| F1-Score | Balances precision and recall |
+| MAE | Average absolute prediction error |
+| Training | Model learns |
+| Inference | Model predicts |
+
+**The main goal of machine learning is not to memorise training data, but to learn patterns that generalise to new data.**
 
 ---
 
