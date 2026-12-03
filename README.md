@@ -21,9 +21,9 @@ A structured collection of concise notes, important concepts, practical examples
 ## Learning Progress
 
 - [x] 01 — AI Fundamentals
-- [ ] 02 — Machine Learning Basics
-- [ ] 03 — Neural Networks
-- [ ] 04 — LLMs, Tokens and Embeddings
+- [x] 02 — Machine Learning Basics
+- [x] 03 — Neural Networks
+- [x] 04 — LLMs, Tokens and Embeddings
 - [ ] 05 — Transformers and Attention
 - [ ] 06 — Generative AI
 - [ ] 07 — RAG
